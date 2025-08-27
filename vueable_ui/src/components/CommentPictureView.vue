@@ -1,0 +1,106 @@
+<template> 
+
+
+    <div>
+        <div class="row card-container">
+            <div class="col comment-card" v-for="comment in comments" :key="comment.commentId">
+                <div class="comment-info">
+                
+                         <div class="comment-image">
+                            <img :src="require('@/assets/a01.png')" alt="Comment image" class="comment-img" />
+                        </div>
+
+        		<div class="comment-name"><a :href="'#comment/' +  comment.commentId"  target="_blank" class="comment-link">{{ comment.content }}</a></div>
+		  	        		<div class="comment-detail">{{ comment.createdDate }}</div>
+	  
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+  
+<script>
+
+export default {
+    components: {
+    },
+    props: {
+        comments: Array,
+    },
+
+    methods: {
+
+    },
+};
+</script>
+  
+<style scoped>
+.card-container {
+    display: flex;
+    column-gap: 15px;
+    flex-wrap: wrap;
+    margin: 5px;
+
+}
+
+.card {
+    max-width: 230px;
+
+}
+
+.comment-picture-view {
+    margin-bottom: 15px;
+    /* Separate each row from the content below */
+}
+
+.comment-card {
+    max-width: 250px;
+    min-width: 250px;
+    border-radius: 30px;
+    padding: 0px;
+    margin-bottom: 25px;
+    /* Separate each card */
+}
+
+.comment-image {
+	width: 250px;
+	height: 200px;
+	border-radius: 4px;
+}
+
+.comment-info {
+    margin-top: 0px;
+}
+
+.comment-name {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 2px;
+    line-height: 1.2;
+}
+
+.comment-details p {
+    margin-top: 0px;
+    text-align: left;
+}
+
+.comment-link {
+    display: inline;
+    margin-top: 5px;
+    color: #1890ff;
+}
+
+.comment-image {
+	height: 200px;
+
+}
+
+.comment-img {
+  width: 250px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+</style>
+  
